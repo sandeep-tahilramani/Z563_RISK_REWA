@@ -1,0 +1,1 @@
+sap.ui.define(["com/otc/chobani/ZOTC_563_RISK_REWARD/controller/RiskReward.controller"],function(o){"use strict";QUnit.module("RiskReward Controller");QUnit.test("I should test the RiskReward controller",function(t){var e=new o;e.onInit();t.ok(e)})});

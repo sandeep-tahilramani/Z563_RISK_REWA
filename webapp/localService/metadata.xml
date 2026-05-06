@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema Namespace="ZOTC_563_RISK_VS_REWARD_REPORT_SRV" xml:lang="en" sap:schema-version="1"
+			xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+			<EntityType Name="MaterialF4" sap:content-version="1">
+				<Key><PropertyRef Name="MATNR"/></Key><Property Name="MATNR" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Number" sap:creatable="false"
+					sap:updatable="false"/><Property Name="MAKTX" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Description" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="MATKL" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Group" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/></EntityType>
+			<EntityType Name="PlantF4" sap:content-version="1">
+				<Key><PropertyRef Name="WERKS"/></Key><Property Name="WERKS" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false"/><Property Name="NAME1" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Plant Text" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/></EntityType>
+			<EntityType Name="StorageLocationF4" sap:content-version="1">
+				<Key><PropertyRef Name="WERKS"/><PropertyRef Name="LGORT"/></Key><Property Name="WERKS" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false"/><Property Name="LGORT" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Storage Location" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="LGOBE" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Storage Location Description" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/></EntityType>
+			<EntityType Name="BatchF4" sap:content-version="1">
+				<Key><PropertyRef Name="MATNR"/><PropertyRef Name="WERKS"/><PropertyRef Name="LGORT"/><PropertyRef Name="CHARG"/></Key><Property Name="MATNR" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material" sap:creatable="false"
+					sap:updatable="false"/><Property Name="WERKS" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false"/><Property Name="LGORT" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Storage Location" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="CHARG" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Batch Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/></EntityType>
+			<EntityType Name="Output" sap:content-version="1">
+				<Key><PropertyRef Name="RowNum"/><PropertyRef Name="Matnr"/></Key><Property Name="RowNum" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Serial Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Matnr" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Material" sap:creatable="false"
+					sap:updatable="false"/><Property Name="Maktx" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Description" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Werks" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Plant" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="Mhdrz" Type="Edm.Decimal" Nullable="false" Precision="4" Scale="0" sap:unicode="false" sap:label="Remaining Shelf Life"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false"/><Property Name="Lgort" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Storage location"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false"/><Property Name="Vfdat" Type="Edm.DateTime" Precision="7" sap:display-format="Date" sap:unicode="false" sap:label="SLED/BBD"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Charg" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Batch" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="Clabs" Type="Edm.Decimal" Precision="13" Scale="3" sap:unicode="false" sap:label="Unrestricted Quantity"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Meins" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="UOM" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/><Property Name="Mtart" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Material Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="Matkl" Type="Edm.String" Nullable="false" MaxLength="9" sap:unicode="false" sap:label="Material Group" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Stprs" Type="Edm.Decimal" Precision="12" Scale="3" sap:unicode="false" sap:label="Standard price" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShelfLife" Type="Edm.String" Nullable="false" MaxLength="70" sap:unicode="false" sap:label="Shelf Life Gaurantee"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CodeOutDate" Type="Edm.DateTime" Precision="7" sap:display-format="Date" sap:unicode="false" sap:label="Code out date"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CodeOutDate3" Type="Edm.DateTime" Precision="7" sap:display-format="Date" sap:unicode="false"
+					sap:label="Code out date + 3 days" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="FiscalWk" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Fiscal Week" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CodBeforeQty" Type="Edm.Decimal" Precision="13" Scale="3" sap:unicode="false"
+					sap:label="Cases on order before code out date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CodeOutRisk" Type="Edm.Decimal" Precision="13" Scale="3" sap:unicode="false" sap:label="Code out risk" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CodAfterQty" Type="Edm.Decimal" Precision="13" Scale="3" sap:unicode="false"
+					sap:label="Cases to deliver between &lt;= 3 days after code out" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false"/><Property Name="Maabc" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="ABC Classification"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Club" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Club" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Seasonal" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Seasonal" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="BrandDesc" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Brand Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="MaterialTypeF4" sap:content-version="1">
+				<Key><PropertyRef Name="MTART"/></Key><Property Name="MTART" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Type" sap:creatable="false"
+					sap:updatable="false"/><Property Name="MTBEZ" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Type Description" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/></EntityType>
+			<EntityContainer Name="ZOTC_563_RISK_VS_REWARD_REPORT_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx"><EntitySet Name="MaterialF4Set" EntityType="ZOTC_563_RISK_VS_REWARD_REPORT_SRV.MaterialF4" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="PlantF4Set" EntityType="ZOTC_563_RISK_VS_REWARD_REPORT_SRV.PlantF4" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="StorageLocationF4Set" EntityType="ZOTC_563_RISK_VS_REWARD_REPORT_SRV.StorageLocationF4" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="BatchF4Set" EntityType="ZOTC_563_RISK_VS_REWARD_REPORT_SRV.BatchF4" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="OutputSet" EntityType="ZOTC_563_RISK_VS_REWARD_REPORT_SRV.Output" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:content-version="1"/><EntitySet Name="MaterialTypeF4Set" EntityType="ZOTC_563_RISK_VS_REWARD_REPORT_SRV.MaterialTypeF4" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/></EntityContainer><atom:link rel="self"
+				href="https://webidecp-h50ad976c.dispatcher.us3.hana.ondemand.com/destinations/FES200/sap/opu/odata/sap/ZOTC_563_RISK_VS_REWARD_REPORT_SRV/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/><atom:link rel="latest-version"
+				href="https://webidecp-h50ad976c.dispatcher.us3.hana.ondemand.com/destinations/FES200/sap/opu/odata/sap/ZOTC_563_RISK_VS_REWARD_REPORT_SRV/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

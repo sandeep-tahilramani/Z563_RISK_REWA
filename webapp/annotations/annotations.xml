@@ -1,0 +1,118 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+	<edmx:Reference Uri="/sap/opu/odata/sap/ZOTC_563_RISK_VS_REWARD_REPORT_SRV/$metadata">
+		<edmx:Include Alias="Metadata" Namespace="ZOTC_563_RISK_VS_REWARD_REPORT_SRV"/>
+	</edmx:Reference>
+	<edmx:Reference Uri="https://wiki.scn.sap.com/wiki/download/attachments/448470974/Common.xml?api=v2">
+		<edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+	</edmx:Reference>
+	<edmx:DataServices>
+		<Schema xmlns="http://docs.oasis-open.org/odata/ns/edm"
+			Namespace="com.otc.chobani.annotations.annotation.ZOTC_563_RISK_VS_REWARD_REPORT_SRV">
+			<Annotations Target="Metadata.Output/Werks">
+				<Annotation Term="Common.ValueList">
+					<Record Type="Common.ValueListType">
+						<PropertyValue Property="CollectionPath" String="PlantF4Set"/>
+						<PropertyValue Property="Label" String="{@i18n&gt;SELECT_PLANT}"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="Werks"/>
+									<PropertyValue Property="ValueListProperty" String="WERKS"/>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="WERKS"/>
+									<PropertyValue Property="ValueListProperty" String="NAME1"/>
+								</Record>
+							</Collection>
+						</PropertyValue>
+						<PropertyValue Property="SearchSupported" Bool="false"/>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="Metadata.Output/Matnr">
+				<Annotation Term="Common.ValueList">
+					<Record Type="Common.ValueListType">
+						<PropertyValue Property="CollectionPath" String="MaterialF4Set"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="Matnr"/>
+									<PropertyValue Property="ValueListProperty" String="MATNR">
+										<Annotation Term="Common.Label" String="Material"/>
+									</PropertyValue>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="MAKTX">
+										<Annotation Term="Common.Label" String="Description"/>
+									</PropertyValue>
+								</Record>
+							</Collection>
+						</PropertyValue>
+						<PropertyValue Property="SearchSupported" Bool="false"/>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="Metadata.Output/Lgort">
+				<Annotation Term="Common.ValueList">
+					<Record Type="Common.ValueListType">
+						<PropertyValue Property="CollectionPath" String="StorageLocationF4Set"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="Lgort"/>
+									<PropertyValue Property="ValueListProperty" String="LGORT">
+										<Annotation Term="Common.Label" String="Storage Location"/>
+									</PropertyValue>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="LGOBE">
+										<Annotation Term="Common.Label" String="Description"/>
+									</PropertyValue>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="WERKS">
+										<Annotation Term="Common.Label" String="Plant"/>
+									</PropertyValue>
+								</Record>
+							</Collection>
+						</PropertyValue>
+						<PropertyValue Property="SearchSupported" Bool="false"/>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="Metadata.Output/Charg">
+				<Annotation Term="Common.ValueList">
+					<Record Type="Common.ValueListType">
+						<PropertyValue Property="CollectionPath" String="BatchF4Set"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut">
+									<PropertyValue Property="LocalDataProperty" PropertyPath="Charg"/>
+									<PropertyValue Property="ValueListProperty" String="CHARG">
+										<Annotation Term="Common.Label" String="Batch Number"/>
+									</PropertyValue>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="WERKS">
+										<Annotation Term="Common.Label" String="Plant"/>
+									</PropertyValue>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="LGORT">
+										<Annotation Term="Common.Label" String="Storage Location"/>
+									</PropertyValue>
+								</Record>
+								<Record Type="Common.ValueListParameterDisplayOnly">
+									<PropertyValue Property="ValueListProperty" String="MATNR">
+										<Annotation Term="Common.Label" String="Material"/>
+									</PropertyValue>
+								</Record>
+							</Collection>
+						</PropertyValue>
+						<PropertyValue Property="SearchSupported" Bool="false"/>
+					</Record>
+				</Annotation>
+			</Annotations>
+		</Schema>
+	</edmx:DataServices>
+</edmx:Edmx>
